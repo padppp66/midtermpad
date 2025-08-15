@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เทศบาลตำบลเลโก้</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.9);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        /* CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #6366f1;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #6366f1;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #4a5568;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+        }
+
+        .btn-secondary:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .floating-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            background: white;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #64748b;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-service {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-service:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+        }
+
+        /* News */
+        .news {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-date {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .news-card h3 {
+            padding: 1.5rem 1.5rem 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            padding: 0 1.5rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .news-link {
+            display: inline-block;
+            padding: 1rem 1.5rem 1.5rem;
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .news-link:hover {
+            color: #4f46e5;
+        }
+
+        /* About */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .building-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+
+        .footer-section p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #f1f5f9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #f1f5f9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #475569;
+            color: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                gap: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .floating-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .service-card,
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <img src="C:\Users\HP\Downloads\midterm\ChatGPT Image Aug 12, 2025, 09_31_08 PM.png" alt="โลโก้เทศบาลตำบลเลโก้" style="width: 40px; height: 40px; border-radius: 8px;">
+            <span class="nav-title">เทศบาลตำบลเลโก้</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#services">บริการ</a></li>
+                <li><a href="#news">ข่าวสาร</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+                <li><a href="#history">ประวัติเทศบาล</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div>
+                <h1>ยินดีต้อนรับสู่เทศบาลตำบลเลโก้</h1>
+                <p>บริการเราดียืนหนึ่ง อย่าทะลึ่งเอาเทียบกับที่อื่น</p>
+                
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <div class="card-icon">🏢</div>
+                    <h3>อาคารเทศบาล</h3>
+                    <p>เปิดให้บริการทุกวันจันทร์-ศุกร์<br>08:30 - 16:30 น.</p>
+                </div><audio controls loop>
+  <source src="C:\Users\HP\Downloads\midterm\ssvid.net--เพลงสรรเสร-ญพระบารม.mp3" type="audio/mpeg">
+
+</audio>
+            </div>
+        </div>
+    </section>
+<style>
+  body {
+    margin: 0; /* เอาขอบเพจออก */
+    background: whitesmoke; /* พื้นหลังดำ (จะดูเป็นโรงหนัง) */
+  }
+  .video-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* เต็มจอแนวตั้ง */
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ครอบเต็มพื้นที่แบบสวย ๆ */
+  }
+</style>
+
+<div class="video-container">
+  <video controls loop>
+    <source src="C:\Users\HP\Downloads\midterm\ssvid.net--เพลง-สรรเสร-ญพระบารม-คำร-อง_360p.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+  </video>
+</div>
+
+  
+   
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>บริการของเรา</h2>
+                <p>บริการครอบคลุมทุกความต้องการของประชาชน</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📄</div>
+                    <h3>ออกใบอนุญาต</h3>
+                    <p>ใบอนุญาตประกอบกิจการ ใบอนุญาตก่อสร้าง และอื่นๆ</p>
+                     <a class="btn-service" href="page2.html">ดูรายละเอียด</a>
+                      <a href="page2.html"></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>ชำระภาษี</h3>
+                    <p>ชำระภาษีโรงเรือนและที่ดิน ค่าขยะ ค่าน้ำประปา</p>
+                      <a class="btn-service" href="page3.html">ดูรายละเอียด</a>
+                      <a href="page3.html"></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>ทะเบียนราษฎร</h3>
+                    <p>รับแจ้งเกิด ตาย ย้ายที่อยู่ และบริการทะเบียนอื่นๆ</p>
+                      <a class="btn-service" href="page4.html">ดูรายละเอียด</a>
+                      <a href="page4.html"></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>สาธารณสุข</h3>
+                    <p>บริการด้านสาธารณสุข สิ่งแวดล้อม และอนามัย</p>
+                      <a class="btn-service" href="page5.html">ดูรายละเอียด</a>
+                      <a href="page5.html"></a>
+                
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news">
+        <div class="container">
+            <div class="section-header">
+                <h2>ข่าวสารและประกาศ</h2>
+                <p>ติดตามข่าวสารและกิจกรรมของเทศบาล</p>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">15 ก.ย. 2567</div>
+                    <h3>โครงการพัฒนาโครงสร้างพื้นฐาน ปี 2567</h3>
+                    <p>เทศบาลได้เริ่มดำเนินโครงการซ่อมแซมถนนและระบบไฟฟ้าในชุมชน เพื่อพัฒนาคุณภาพชีวิตของประชาชน</p>
+                    
+                </article>
+                <article class="news-card">
+                    <div class="news-date">10 ก.ย. 2567</div>
+                    <h3>ประกาศรับสมัครงาน เทศบาลตำบล</h3>
+                    <p>เปิดรับสมัครบุคลากรเพื่อปฏิบัติงานในตำแหน่งต่างๆ สนใจสมัครได้ที่สำนักงานเทศบาล</p>
+                   
+                </article>
+                <article class="news-card">
+                    <div class="news-date">5 ก.ย. 2567</div>
+                    <h3>กิจกรรมวันเด็กแห่งชาติ</h3>
+                    <p>เทศบาลจัดกิจกรรมเฉลิมฉลองวันเด็กแห่งชาติ มีกิจกรรมเกมส์ การแสดง และของรางวัลมากมาย</p>
+                    
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>เกี่ยวกับเทศบาลตำบลเลโก้</h2>
+                    <p>เทศบาลตำบลเลโก้ก่อตั้งขึ้นเพื่อให้บริการประชาชนในพื้นที่ โดยมุ่งเน้นการพัฒนาชุมชนให้เข้มแข็ง การบริการที่มีคุณภาพ และการสร้างสรรค์สังคมที่ยั่งยืน</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">6721</div>
+                            <div class="stat-label">ประชากร</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">หมู่บ้าน</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">ปีก่อตั้ง</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <div class="building-icon">🏛</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-header">
+            <h2>ติดต่อเรา</h2>
+            <p>สอบถามข้อมูล ติดต่อราชการ หรือแจ้งปัญหาได้ผ่านช่องทางด้านล่าง</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>ที่อยู่</h4>
+                        <p>เทศบาลตำบลเลโก้<br>123 หมู่ 4 ต.เลโก้ อ.เมือง จ.ใชเหมี่ยง 40000</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>โทรศัพท์</h4>
+                        <p>02-123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h4>อีเมล</h4>
+                        <p>info@legocity.go.th</p>
+                    </div>
+                </div>
+
+        
+
+            
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">ชื่อ-นามสกุล</label>
+                        <input type="text" id="name" name="name" placeholder="กรอกชื่อของคุณ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">อีเมล</label>
+                        <input type="email" id="email" name="email" placeholder="กรอกอีเมลของคุณ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">ข้อความ</label>
+                        <textarea id="message" name="message" rows="5" placeholder="พิมพ์ข้อความของคุณ..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">ส่งข้อความ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="history" class="history">
+    <div class="container">
+        <div class="section-header">
+            <h2>ประวัติเทศบาล</h2>
+            <p>ข้อมูลความเป็นมาของเทศบาลตำบลเลโก้</p>
+        </div>
+        <div class="history-content">
+            <p>
+                เทศบาลตำบลเลโก้ก่อตั้งขึ้นเมื่อปี พ.ศ. 2535 ตามพระราชบัญญัติเทศบาล 
+                โดยมีวัตถุประสงค์เพื่อดูแลพื้นที่ตำบลเลโก้และหมู่บ้านใกล้เคียง 
+                เดิมเป็นเพียงองค์การบริหารส่วนตำบลขนาดเล็ก 
+                แต่ด้วยการเติบโตของประชากรและความต้องการด้านการพัฒนา 
+                ทำให้ได้รับการยกฐานะเป็น “เทศบาลตำบลเลโก้” อย่างเป็นทางการในปี พ.ศ. 2548
+            </p>
+            <p>
+                ในช่วงเริ่มต้น เทศบาลมีหน้าที่หลักในการดูแลโครงสร้างพื้นฐานพื้นฐาน เช่น 
+                การซ่อมบำรุงถนนและทางเดินเท้า การติดตั้งระบบไฟฟ้าสาธารณะ 
+                รวมถึงการจัดระบบน้ำประปาให้ครอบคลุมทุกครัวเรือน 
+                พร้อมกับการจัดเก็บและกำจัดขยะมูลฝอยอย่างมีประสิทธิภาพ 
+                เพื่อรักษาสภาพแวดล้อมและสุขอนามัยของชุมชน
+            </p>
+            <p>
+                เมื่อก้าวเข้าสู่ยุคใหม่ เทศบาลตำบลเลโก้ได้ขยายภารกิจไปสู่การส่งเสริมเศรษฐกิจชุมชน 
+                การสนับสนุนการศึกษาและการฝึกอาชีพ การพัฒนาพื้นที่สีเขียว 
+                และการจัดกิจกรรมทางวัฒนธรรมเพื่อสืบสานประเพณีท้องถิ่น  
+                ปัจจุบันเทศบาลดูแลพื้นที่ทั้งหมด 12 หมู่บ้าน ครอบคลุมประชากรกว่า 15,000 คน
+            </p>
+            <p>
+                ผู้อำนวยการเทศบาลตำบลเลโก้ในปัจจุบัน คือ <strong>นายไป๋หยู่ ทองคำ</strong> 
+                ผู้ซึ่งมุ่งมั่นขับเคลื่อนนโยบายเพื่อยกระดับคุณภาพชีวิตของประชาชน 
+                โดยเน้นการบริหารงานแบบโปร่งใส มีส่วนร่วมจากประชาชนทุกภาคส่วน 
+                และคำนึงถึงความยั่งยืนของสิ่งแวดล้อมเป็นสำคัญ  
+                ภายใต้การนำของท่าน นายไป๋หยู่ เทศบาลได้ริเริ่มหลายโครงการสำคัญ 
+                เช่น โครงการถนนปลอดฝุ่น ระบบไฟฟ้าประหยัดพลังงาน และโครงการพัฒนาแหล่งน้ำชุมชน
+            </p>
+            <p>
+                ตลอดหลายปีที่ผ่านมา เทศบาลตำบลเลโก้ได้พิสูจน์ให้เห็นถึงพลังของความร่วมมือ 
+                ระหว่างภาครัฐและประชาชน การวางแผนอย่างรอบคอบ 
+                และการสานต่อความตั้งใจเพื่อสร้างชุมชนที่น่าอยู่ ปลอดภัย 
+                และพร้อมรับความเปลี่ยนแปลงในอนาคต
+            </p>
+        </div>
+    </div>
+</section>
